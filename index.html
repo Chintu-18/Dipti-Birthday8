@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Happy Birthday Dipti ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    body{
+      margin:0;
+      font-family:'Segoe UI',sans-serif;
+      background: linear-gradient(135deg,#ff758c,#ff7eb3);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      height:100vh;
+      overflow:hidden;
+      color:white;
+      text-align:center;
+    }
+
+    .card{
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(15px);
+      padding:40px;
+      border-radius:20px;
+      width:90%;
+      max-width:400px;
+      box-shadow:0 8px 30px rgba(0,0,0,0.3);
+      animation: fadeIn 1.5s ease;
+    }
+
+    h2{ margin-bottom:20px; }
+
+    button{
+      margin:8px;
+      padding:12px 25px;
+      border:none;
+      border-radius:30px;
+      font-size:15px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .yes{background:white;color:#ff4d6d;}
+    .maybe{background:#ffd166;color:#333;}
+    .no{background:#ff4d6d;color:white;}
+
+    button:hover{transform:scale(1.1);}
+    .hidden{display:none;}
+
+    @keyframes fadeIn{
+      from{opacity:0; transform:translateY(20px);}
+      to{opacity:1; transform:translateY(0);}
+    }
+
+    .heart{
+      position:absolute;
+      bottom:-10px;
+      animation: float 6s linear infinite;
+      font-size:20px;
+      opacity:0.5;
+    }
+
+    @keyframes float{
+      from{transform:translateY(0);}
+      to{transform:translateY(-100vh);}
+    }
+  </style>
+</head>
+<body>
+
+<div class="card" id="page1">
+  <h2 id="text"></h2>
+</div>
+
+<div class="card hidden" id="page2">
+  <h2>Did you like your birthday surprise? 🎂💕</h2>
+  <button class="yes" onclick="nextPage()">Yes ❤️</button>
+  <button class="maybe" onclick="nextPage()">Maybe 🤭</button>
+  <button class="no" onclick="nextPage()">No 😅</button>
+</div>
+
+<div class="card hidden" id="page3">
+  <h2>One last thing… 🥺</h2>
+  <p>If someone really likes you quietly…  
+  should they tell you? 💌</p>
+
+  <button class="yes" onclick="handleFinal(true)">
+    Maybe they should ❤️
+  </button>
+
+  <button class="maybe" onclick="handleFinal(false)">
+    Let me think 😌
+  </button>
+
+  <button class="no" onclick="handleFinal(false)">
+    Better stay silent 😅
+  </button>
+</div>
+
+<div class="card hidden" id="page4">
+  <h2 id="finalMessage"></h2>
+</div>
+
+<script>
+let herName = "Dipti";
+
+let messages = [
+  "Hey " + herName + "… 💕",
+  "Happy Birthday to you 🎂✨",
+  "May your smile shine brighter this year…",
+  "You deserve all the happiness in the world 💖",
+  "And maybe… someone special feels lucky to know you ❤️"
+];
+
+let i = 0, j = 0, currentText = "";
+
+function typeEffect(){
+  if(i < messages.length){
+    if(j < messages[i].length){
+      currentText += messages[i][j];
+      document.getElementById("text").innerHTML = currentText;
+      j++;
+      setTimeout(typeEffect,50);
+    } else {
+      setTimeout(()=>{
+        currentText="";
+        j=0;
+        i++;
+        typeEffect();
+      },1500);
+    }
+  } else {
+    document.getElementById("page1").classList.add("hidden");
+    document.getElementById("page2").classList.remove("hidden");
+  }
+}
+typeEffect();
+
+function nextPage(){
+  document.getElementById("page2").classList.add("hidden");
+  document.getElementById("page3").classList.remove("hidden");
+}
+
+function handleFinal(isYes){
+  document.getElementById("page3").classList.add("hidden");
+  document.getElementById("page4").classList.remove("hidden");
+
+  if(isYes){
+    confetti({
+      particleCount: 200,
+      spread: 100,
+      origin: { y: 0.6 }
+    });
+
+    document.getElementById("finalMessage").innerHTML =
+      "You just made my heart the happiest ❤️🥹";
+  } else {
+    document.getElementById("finalMessage").innerHTML =
+      "No matter what… today is all about you 🎂✨";
+  }
+}
+
+function createHearts(){
+  let heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML="❤️";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=Math.random()*20+10+"px";
+  document.body.appendChild(heart);
+  setTimeout(()=>{heart.remove();},6000);
+}
+setInterval(createHearts,700);
+</script>
+
+</body>
+</html>
